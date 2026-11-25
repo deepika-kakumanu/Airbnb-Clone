@@ -1,19 +1,33 @@
-const express=require("express")
-const cors=require("cors")
+const express = require("express");
+const cors = require("cors");
 require("dotenv").config();
-const app=express()
-app.use(express.json())
-app.use(cors())
-app.get("/",(req,res)=>{
-    res.send("The Backend in the airbnb is working!!..>")
-})
+
+const connectDB = require("./config/db");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/", (req, res) => {
+    res.send("Airbnb Backend Running!");
+});
+
 app.get("/api/health", (req, res) => {
-    res.status(200).json({
+    res.json({
         success: true,
-        message: "Airbnb API is working successfully"
-    })
-})
-const PORT =process.env.PORT ||5000;
-app.listen(PORT,()=>{
-    console.log(`server is running on the port ${PORT}`)
-})
+        message: "Airbnb API is working"
+    });
+});
+
+const PORT = process.env.PORT || 5000;
+
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+};
+
+startServer();
