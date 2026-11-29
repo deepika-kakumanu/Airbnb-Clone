@@ -1,5 +1,8 @@
+
 const express = require("express");
+
 const router = express.Router();
+
 const {
     createListing,
     getAllListings,
@@ -7,9 +10,22 @@ const {
     updateListing,
     deleteListing
 } = require("../controllers/listingController");
-router.post("/", createListing);
+
+const { protect } = require("../middleware/authMiddleware");
+
+// CREATE - Login required
+router.post("/", protect, createListing);
+
+// READ ALL - Public
 router.get("/", getAllListings);
+
+// READ ONE - Public
 router.get("/:id", getListingById);
-router.put("/:id", updateListing);
-router.delete("/:id", deleteListing);
+
+// UPDATE - Login required
+router.put("/:id", protect, updateListing);
+
+// DELETE - Login required
+router.delete("/:id", protect, deleteListing);
+
 module.exports = router;

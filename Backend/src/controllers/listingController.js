@@ -1,7 +1,21 @@
+
+const mongoose = require("mongoose");
 const Listing = require("../models/Listing");
+
 const createListing = async (req, res) => {
     try {
-        const listing = await Listing.create(req.body);
+        // Only hosts can create listings
+        if (req.user.role !== "host") {
+            return res.status(403).json({
+                success: false,
+                message: "Only hosts can create listings"
+            });
+        }
+
+        const listing = await Listing.create({
+            ...req.body,
+            host: req.user.id
+        });
 
         res.status(201).json({
             success: true,
@@ -17,6 +31,7 @@ const createListing = async (req, res) => {
     }
 };
 
+// GET ALL LISTINGS
 const getAllListings = async (req, res) => {
     try {
         const listings = await Listing.find();
@@ -34,9 +49,21 @@ const getAllListings = async (req, res) => {
         });
     }
 };
+
+
+// GET SINGLE LISTING
 const getListingById = async (req, res) => {
     try {
-        const listing = await Listing.findById(req.params.id);
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid listing ID"
+            });
+        }
+
+        const listing = await Listing.findById(id);
 
         if (!listing) {
             return res.status(404).json({
@@ -59,10 +86,20 @@ const getListingById = async (req, res) => {
 };
 
 
+// UPDATE LISTING
 const updateListing = async (req, res) => {
     try {
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid listing ID"
+            });
+        }
+
         const listing = await Listing.findByIdAndUpdate(
-            req.params.id,
+            id,
             req.body,
             {
                 new: true,
@@ -84,19 +121,27 @@ const updateListing = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
+        res.status(400).json({
             success: false,
             message: error.message
         });
     }
 };
 
+
 // DELETE LISTING
 const deleteListing = async (req, res) => {
     try {
-        const listing = await Listing.findByIdAndDelete(
-            req.params.id
-        );
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid listing ID"
+            });
+        }
+
+        const listing = await Listing.findByIdAndDelete(id);
 
         if (!listing) {
             return res.status(404).json({
@@ -117,6 +162,7 @@ const deleteListing = async (req, res) => {
         });
     }
 };
+
 
 module.exports = {
     createListing,
