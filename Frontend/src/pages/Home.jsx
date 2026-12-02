@@ -1,9 +1,20 @@
 
+import Navbar from "../components/Navbar";
+
 function Home() {
     return (
         <div>
-            <h1>Welcome to Airbnb Clone!</h1>
-            <p>Find your perfect stay.</p>
+            <Navbar />
+
+            <section className="hero">
+                <h1>Find your next stay</h1>
+                <p>Discover comfortable places around the world.</p>
+            </section>
+
+            <section className="listings">
+                <h2>Explore Properties</h2>
+                <p>Properties will appear here.</p>
+            </section>
         </div>
     );
 }
