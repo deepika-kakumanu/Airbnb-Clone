@@ -1,9 +1,99 @@
 
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import API from "../services/api";
+
 function Login() {
+    const navigate = useNavigate();
+
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError("");
+        setLoading(true);
+
+        try {
+            const response = await API.post("/users/login", {
+                email,
+                password
+            });
+
+            const token = response.data.token;
+
+            if (token) {
+                localStorage.setItem("token", token);
+            }
+
+            navigate("/");
+        } catch (err) {
+            setError(
+                err.response?.data?.message || "Login failed. Please try again."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
-        <div>
-            <h1>Login Page</h1>
-        </div>
+        <main className="auth-page">
+            <section className="auth-card">
+                <span className="eyebrow">WELCOME BACK</span>
+                <h1>Log in to your account</h1>
+                <p className="auth-subtitle">
+                    Your next beautiful stay is just a step away.
+                </p>
+
+                <form onSubmit={handleSubmit}>
+                    <label htmlFor="email">Email address</label>
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                    />
+
+                    <label htmlFor="password">Password</label>
+                    <div className="password-field">
+                        <input
+                            id="password"
+                            type={showPassword ? "text" : "password"}
+                            placeholder="Enter your password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                        <button
+                            type="button"
+                            className="password-toggle"
+                            onClick={() => setShowPassword(!showPassword)}
+                        >
+                            {showPassword ? "Hide" : "Show"}
+                        </button>
+                    </div>
+
+                    {error && <p className="form-error">{error}</p>}
+
+                    <button
+                        type="submit"
+                        className="auth-submit"
+                        disabled={loading}
+                    >
+                        {loading ? "Logging in..." : "Log in"}
+                    </button>
+                </form>
+
+                <p className="auth-footer">
+                    Don't have an account? <Link to="/register">Sign up</Link>
+                </p>
+            </section>
+        </main>
     );
 }
 
