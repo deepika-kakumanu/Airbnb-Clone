@@ -1,107 +1,71 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
 
 function Register() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [showPassword, setShowPassword] = useState(false);
-    const [error, setError] = useState("");
-    const [loading, setLoading] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError("");
-        setLoading(true);
+  const handleRegister = async (e) => {
+    e.preventDefault();
 
-        try {
-            await API.post("/users/register", {
-                name,
-                email,
-                password
-            });
+    try {
+      await API.post("/users/register", {
+        name,
+        email,
+        password,
+      });
 
-            navigate("/login");
-        } catch (err) {
-            setError(
-                err.response?.data?.message || "Registration failed. Try again."
-            );
-        } finally {
-            setLoading(false);
-        }
-    };
+      navigate("/login");
+    } catch (err) {
+      setError(err.response?.data?.message || "Registration failed");
+    }
+  };
 
-    return (
-        <main className="auth-page">
-            <section className="auth-card">
-                <span className="eyebrow">JOIN OUR COMMUNITY</span>
-                <h1>Create your account</h1>
-                <p className="auth-subtitle">
-                    Sign up and start discovering places worth remembering.
-                </p>
+  return (
+    <div className="auth-page">
+      <form className="auth-card" onSubmit={handleRegister}>
+        <h2>Create account</h2>
+        <p>Join Stayscape today</p>
 
-                <form onSubmit={handleSubmit}>
-                    <label htmlFor="name">Full name</label>
-                    <input
-                        id="name"
-                        type="text"
-                        placeholder="Enter your name"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        required
-                    />
+        <input
+          type="text"
+          placeholder="Full name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+        />
 
-                    <label htmlFor="email">Email address</label>
-                    <input
-                        id="email"
-                        type="email"
-                        placeholder="you@example.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
+        <input
+          type="email"
+          placeholder="Email address"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
 
-                    <label htmlFor="password">Password</label>
-                    <div className="password-field">
-                        <input
-                            id="password"
-                            type={showPassword ? "text" : "password"}
-                            placeholder="Create a password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                            minLength={6}
-                        />
-                        <button
-                            type="button"
-                            className="password-toggle"
-                            onClick={() => setShowPassword(!showPassword)}
-                        >
-                            {showPassword ? "Hide" : "Show"}
-                        </button>
-                    </div>
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
 
-                    {error && <p className="form-error">{error}</p>}
+        {error && <p>{error}</p>}
 
-                    <button
-                        type="submit"
-                        className="auth-submit"
-                        disabled={loading}
-                    >
-                        {loading ? "Creating account..." : "Create account"}
-                    </button>
-                </form>
+        <button type="submit">Create account</button>
 
-                <p className="auth-footer">
-                    Already have an account? <Link to="/login">Log in</Link>
-                </p>
-            </section>
-        </main>
-    );
+        <p>
+          Already registered? <Link to="/login">Login</Link>
+        </p>
+      </form>
+    </div>
+  );
 }
 
 export default Register;

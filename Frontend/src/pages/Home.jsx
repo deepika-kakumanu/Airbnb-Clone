@@ -1,108 +1,94 @@
-
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import API from "../services/api";
-import ListingCard from "../components/ListingCard";
 
 function Home() {
-    const [listings, setListings] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+  const [listings, setListings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-    useEffect(() => {
-        const fetchListings = async () => {
-            try {
-                const response = await API.get("/listings");
-                setListings(response.data.data || []);
-            } catch (err) {
-                console.error(err);
-                setError("Unable to load properties. Please try again.");
-            } finally {
-                setLoading(false);
-            }
-        };
+  useEffect(() => {
+    const fetchListings = async () => {
+      try {
+        const response = await API.get("/listings");
 
-        fetchListings();
-    }, []);
+        setListings(response.data.data || []);
+      } catch (err) {
+        console.error(err);
+        setError("Unable to load properties. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    };
 
-    return (
-        <main className="home-container">
+    fetchListings();
+  }, []);
 
-            <section className="hero-section">
-                <div className="hero-content">
-                    <span className="eyebrow">
-                        YOUR NEXT JOURNEY STARTS HERE
-                    </span>
+  return (
+    <main className="home-page">
+      <section className="hero">
+        <p className="hero-tag">FIND YOUR NEXT STAY</p>
 
-                    <h1>
-                        Find a place<br />
-                        <span>to call your own.</span>
-                    </h1>
+        <h1>
+          Find a place
+          <br />
+          <span>that feels like home.</span>
+        </h1>
 
-                    <p>
-                        From peaceful escapes to city hideaways,
-                        discover stays made for your kind of travel.
-                    </p>
+        <p>
+          Discover unique stays and beautiful places for your next trip.
+        </p>
+      </section>
 
-                    <a href="#properties" className="hero-button">
-                        Explore properties <span>→</span>
-                    </a>
-                </div>
+      <section className="listings-section">
+        <div className="section-heading">
+          <div>
+            <h2>Explore stays</h2>
+            <p>Discover places for your next getaway.</p>
+          </div>
+        </div>
 
-                <div className="hero-art">
-                    <div className="hero-art-inner">
-                        <span>THE ART OF</span>
-                        <strong>staying<br />somewhere<br />beautiful.</strong>
-                        <span className="art-line"></span>
-                    </div>
-                </div>
-            </section>
+        {loading && <p>Loading properties...</p>}
 
-            <section className="properties-section" id="properties">
-                <div className="section-heading">
-                    <div>
-                        <span className="eyebrow">
-                            CURATED SPACES
-                        </span>
-                        <h2>Explore properties</h2>
-                        <p>Find your perfect stay, wherever life takes you.</p>
-                    </div>
+        {error && <p>{error}</p>}
 
-                    <span className="property-count">
-                        {listings.length} stays
-                    </span>
-                </div>
+        {!loading && !error && listings.length === 0 && (
+          <p>No properties available.</p>
+        )}
 
-                {loading && (
-                    <p className="status-message">
-                        Discovering beautiful stays...
-                    </p>
-                )}
+        <div className="listings-grid">
+          {listings.map((listing) => (
+            <Link
+              to={`/listing/${listing._id}`}
+              className="listing-card"
+              key={listing._id}
+            >
+              <div className="listing-image">
+                <img
+                  src={
+                    listing.image?.startsWith("http")
+                      ? listing.image
+                      : "https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+                  }
+                  alt={listing.title}
+                />
+              </div>
 
-                {error && (
-                    <p className="status-message error-message">
-                        {error}
-                    </p>
-                )}
+              <div className="listing-info">
+                <h3>{listing.title}</h3>
 
-                {!loading && !error && listings.length === 0 && (
-                    <p className="status-message">
-                        No properties available right now.
-                    </p>
-                )}
+                <p>{listing.location}</p>
 
-                {!loading && !error && listings.length > 0 && (
-                    <div className="listing-grid">
-                        {listings.map((listing) => (
-                            <ListingCard
-                                key={listing._id}
-                                listing={listing}
-                            />
-                        ))}
-                    </div>
-                )}
-            </section>
-        </main>
-    );
+                <p className="listing-price">
+                  ₹{listing.price} <span>/ night</span>
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
 }
 
 export default Home;
