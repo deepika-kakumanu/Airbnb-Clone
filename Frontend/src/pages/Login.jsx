@@ -1,61 +1,108 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import API from "../services/api";
+import { loginUser } from "../services/auth";
 
 function Login() {
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const handleLogin = async (e) => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setLoading(true);
 
     try {
-      const response = await API.post("/users/login", {
-        email,
-        password,
-      });
+      const response = await loginUser(formData);
 
-      localStorage.setItem("token", response.data.token);
+      if (!response.token) {
+        throw new Error(response.message || "Login failed");
+      }
+
+      localStorage.setItem("token", response.token);
+
+      if (response.user) {
+        localStorage.setItem("user", JSON.stringify(response.user));
+      }
 
       navigate("/");
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
+      setError(
+        err.response?.data?.message ||
+        err.message ||
+        "Unable to login. Please try again."
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="auth-page">
-      <form className="auth-card" onSubmit={handleLogin}>
-        <h2>Welcome back</h2>
-        <p>Login to your account</p>
+      <div className="auth-card">
+        <h1>Welcome back</h1>
 
-        <input
-          type="email"
-          placeholder="Email address"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-
-        {error && <p>{error}</p>}
-
-        <button type="submit">Login</button>
-
-        <p>
-          Don't have an account? <Link to="/register">Sign up</Link>
+        <p className="auth-subtitle">
+          Login to your account
         </p>
-      </form>
+
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="email">Email address</label>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+
+          <label htmlFor="password">Password</label>
+
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
+
+          {error && <p className="form-error">{error}</p>}
+
+          <button
+            type="submit"
+            className="auth-submit"
+            disabled={loading}
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </form>
+
+        <p className="auth-footer">
+          Don't have an account?{" "}
+          <Link to="/register">Sign up</Link>
+        </p>
+      </div>
     </div>
   );
 }

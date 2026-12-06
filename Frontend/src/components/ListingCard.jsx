@@ -2,26 +2,17 @@
 import { Link } from "react-router-dom";
 
 function ListingCard({ listing }) {
-    const image = listing.images?.[0];
-
     return (
         <Link
             to={`/listing/${listing._id}`}
             className="listing-card"
         >
-            <div className="listing-image">
-                {image && /^https?:\/\//i.test(image) ? (
-                    <img src={image} alt={listing.title} />
-                ) : (
-                    <div className="image-placeholder">
-                        <span>{listing.category}</span>
-                        <strong>⌂</strong>
-                    </div>
-                )}
-
+            <div className="listing-image-placeholder">
                 <span className="category-badge">
                     {listing.category}
                 </span>
+
+                <span className="image-icon">⌂</span>
             </div>
 
             <div className="listing-info">
@@ -39,7 +30,7 @@ function ListingCard({ listing }) {
                 </p>
 
                 <p className="listing-price">
-                    ₹{Number(listing.price).toLocaleString("en-IN")}
+                    ₹{listing.price.toLocaleString("en-IN")}
                     <span> / night</span>
                 </p>
             </div>
