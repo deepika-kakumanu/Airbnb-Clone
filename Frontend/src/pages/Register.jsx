@@ -10,6 +10,7 @@ function Register() {
     name: "",
     email: "",
     password: "",
+    role: "guest",
   });
 
   const [loading, setLoading] = useState(false);
@@ -31,14 +32,21 @@ function Register() {
 
     try {
       await registerUser(formData);
-
       navigate("/login");
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        "Unable to create account. Please try again."
-      );
-    } finally {
+    }
+    catch (error) {
+    console.log("REGISTER ERROR:", error);
+
+    console.log("SERVER RESPONSE:", error.response?.data);
+
+    console.log("STATUS:", error.response?.status);
+
+    setError(
+        error.response?.data?.message ||
+        "Unable to create account"
+    );
+}
+     finally {
       setLoading(false);
     }
   };
@@ -54,7 +62,6 @@ function Register() {
 
         <form onSubmit={handleSubmit}>
           <label htmlFor="name">Full name</label>
-
           <input
             id="name"
             type="text"
@@ -66,7 +73,6 @@ function Register() {
           />
 
           <label htmlFor="email">Email address</label>
-
           <input
             id="email"
             type="email"
@@ -78,7 +84,6 @@ function Register() {
           />
 
           <label htmlFor="password">Password</label>
-
           <input
             id="password"
             type="password"
@@ -89,6 +94,18 @@ function Register() {
             minLength={6}
             required
           />
+
+          <label htmlFor="role">I want to join as</label>
+          <select
+            id="role"
+            name="role"
+            value={formData.role}
+            onChange={handleChange}
+            className="auth-role-select"
+          >
+            <option value="guest">Guest – Book stays</option>
+            <option value="host">Host – List my property</option>
+          </select>
 
           {error && <p className="form-error">{error}</p>}
 

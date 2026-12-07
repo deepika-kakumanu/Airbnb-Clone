@@ -7,6 +7,8 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ListingDetails from "./pages/ListingDetails";
+import ProtectedRoute from "./components/ProtectedRoute";
+import HostDashboard from "./pages/HostDashboard";
 
 function App() {
     const [searchLocation, setSearchLocation] = useState("");
@@ -16,6 +18,7 @@ function App() {
             <Navbar onSearch={setSearchLocation} />
 
             <Routes>
+                {/* Home Page */}
                 <Route
                     path="/"
                     element={
@@ -23,12 +26,29 @@ function App() {
                     }
                 />
 
+                {/* Authentication Pages */}
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
-                <Route path="/listing/:id" element={<ListingDetails />} />
+
+                {/* Listing Details */}
+                <Route
+                    path="/listing/:id"
+                    element={<ListingDetails />}
+                />
+
+                {/* Protected Host Dashboard */}
+                <Route
+                    path="/host-dashboard"
+                    element={
+                        <ProtectedRoute allowedRole="host">
+                            <HostDashboard />
+                        </ProtectedRoute>
+                    }
+                />
             </Routes>
         </BrowserRouter>
     );
 }
 
 export default App;
+

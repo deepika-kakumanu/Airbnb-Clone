@@ -40,8 +40,12 @@ function Login() {
       if (response.user) {
         localStorage.setItem("user", JSON.stringify(response.user));
       }
-
-      navigate("/");
+      window.dispatchEvent(new Event("auth-change"));
+        if (response.user.role === "host") {
+        navigate("/host-dashboard");
+      } else {
+        navigate("/");
+      }
     } catch (err) {
       setError(
         err.response?.data?.message ||
