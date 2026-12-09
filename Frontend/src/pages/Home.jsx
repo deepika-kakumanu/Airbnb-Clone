@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import API from "../services/api";
 import ListingCard from "../components/ListingCard";
@@ -31,7 +30,7 @@ function Home({ searchLocation = "" }) {
 
             try {
 
-                const response = await API.get("/listings");
+                const response = await API.get("/listing/all-lists");
 
                 setListings(response.data.data || []);
 

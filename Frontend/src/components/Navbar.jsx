@@ -20,7 +20,9 @@ function Navbar({ onSearch }) {
     useEffect(() => {
         const updateUser = () => {
             try {
-                setUser(JSON.parse(localStorage.getItem("user") || "null"));
+                setUser(
+                    JSON.parse(localStorage.getItem("user") || "null")
+                );
             } catch {
                 setUser(null);
             }
@@ -98,9 +100,23 @@ function Navbar({ onSearch }) {
 
                 {user ? (
                     <>
+                        {/* HOST NAVIGATION */}
                         {user.role === "host" && (
-                            <Link to="/host-dashboard" className="navbar-link">
+                            <Link
+                                to="/host-dashboard"
+                                className="navbar-link"
+                            >
                                 Host Dashboard
+                            </Link>
+                        )}
+
+                        {/* GUEST NAVIGATION */}
+                        {user.role === "guest" && (
+                            <Link
+                                to="/my-bookings"
+                                className="navbar-link"
+                            >
+                                My Bookings
                             </Link>
                         )}
 
@@ -134,3 +150,4 @@ function Navbar({ onSearch }) {
 }
 
 export default Navbar;
+

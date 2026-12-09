@@ -1,40 +1,115 @@
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 function ListingCard({ listing }) {
+    const [imageError, setImageError] = useState(false);
+
+    const imageUrl = listing.images?.[0];
+
     return (
-        <Link
-            to={`/listing/${listing._id}`}
-            className="listing-card"
-        >
-            <div className="listing-image-placeholder">
-                <span className="category-badge">
-                    {listing.category}
-                </span>
+        <article className="listing-card">
 
-                <span className="image-icon">⌂</span>
-            </div>
+            <Link
+                to={`/listing/${listing._id}`}
+                className="listing-card-link"
+            >
 
-            <div className="listing-info">
-                <div className="listing-title-row">
-                    <h3>{listing.title}</h3>
-                    <span className="rating">★ New</span>
+                <div className="listing-image-wrapper">
+
+                    {imageUrl && !imageError ? (
+                        <img
+                            src={imageUrl}
+                            alt={listing.title}
+                            className="listing-card-image"
+                            loading="lazy"
+                            onError={() => {
+                                console.error(
+                                    "Property image failed:",
+                                    imageUrl
+                                );
+                                setImageError(true);
+                            }}
+                        />
+                    ) : (
+                        <div className="listing-image-fallback">
+                            <span>Image unavailable</span>
+                        </div>
+                    )}
+
+                    <div className="listing-image-overlay"></div>
+
+                    <span className="listing-category-float">
+                        {listing.category}
+                    </span>
+
+                    <div className="listing-card-info">
+
+                        <div className="listing-location-float">
+                            <span>📍</span>
+                            <span>{listing.location}</span>
+                        </div>
+
+                        <div className="listing-price-float">
+                            ₹{Number(listing.price).toLocaleString("en-IN")}
+                            <small> / night</small>
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <p className="listing-location">
+                <div className="listing-card-content">
+
+                    <h3>{listing.title}</h3>
+
+                    <p>{listing.description}</p>
+
+                </div>
+
+<div className="listing-card">
+    <Link to={`/listing/${listing._id}`} className="listing-card-link">
+
+        <div className="listing-image-wrapper">
+
+            <img
+                src={listing.images?.[0] || "/placeholder.jpg"}
+                alt={listing.title}
+                className="listing-card-image"
+            />
+
+            <div className="listing-image-overlay"></div>
+
+            <span className="listing-category-float">
+                {listing.category}
+            </span>
+
+            <div className="listing-card-info">
+                <div className="listing-location-float">
+                    <span>📍</span>
                     {listing.location}
-                </p>
+                </div>
 
-                <p className="listing-description">
-                    {listing.description}
-                </p>
-
-                <p className="listing-price">
-                    ₹{listing.price.toLocaleString("en-IN")}
-                    <span> / night</span>
-                </p>
+                <div className="listing-price-float">
+                    ₹{Number(listing.price).toLocaleString("en-IN")}
+                    <small> / night</small>
+                </div>
             </div>
-        </Link>
+
+        </div>
+
+        <div className="listing-card-content">
+            <h3>{listing.title}</h3>
+            <p>{listing.description}</p>
+        </div>
+
+    </Link>
+</div>
+
+
+            </Link>
+
+        </article>
     );
 }
 

@@ -9,7 +9,8 @@ import Register from "./pages/Register";
 import ListingDetails from "./pages/ListingDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
 import HostDashboard from "./pages/HostDashboard";
-
+import MyBookings from "./pages/MyBookings";
+import WriteReview from "./pages/WriteReview";
 function App() {
     const [searchLocation, setSearchLocation] = useState("");
 
@@ -35,6 +36,22 @@ function App() {
                     path="/listing/:id"
                     element={<ListingDetails />}
                 />
+                <Route
+                    path="/my-bookings"
+                    element={
+                    <ProtectedRoute allowedRole="guest">
+                        <MyBookings />
+                    </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/write-review/:bookingId"
+                        element={
+                            <ProtectedRoute allowedRole="guest">
+                            <WriteReview />
+                            </ProtectedRoute>
+                        }
+                        />
 
                 {/* Protected Host Dashboard */}
                 <Route
