@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import API from "../services/api";
 import ListingCard from "../components/ListingCard";
@@ -29,21 +30,30 @@ function Home({ searchLocation = "" }) {
         const fetchListings = async () => {
 
             try {
+                setLoading(true);
+                setError("");
 
-                const response = await API.get("/listing/all-lists");
+                // Correct backend endpoint
+                const response = await API.get("/listings");
 
-                setListings(response.data.data || []);
+                if (response.data.success) {
+                    setListings(response.data.data || []);
+                } else {
+                    setListings([]);
+                    setError("Unable to load properties.");
+                }
 
             } catch (err) {
 
                 console.error("Error fetching listings:", err);
 
-                setError("Unable to load properties. Please try again.");
+                setError(
+                    err.response?.data?.message ||
+                    "Unable to load properties. Please try again."
+                );
 
             } finally {
-
                 setLoading(false);
-
             }
         };
 
@@ -100,11 +110,10 @@ function Home({ searchLocation = "" }) {
             : Number(maxPrice);
 
         const matchesPrice =
-            listing.price >= minimum &&
-            listing.price <= maximum;
+            Number(listing.price) >= minimum &&
+            Number(listing.price) <= maximum;
 
 
-        // All conditions must be true
         return (
             matchesLocation &&
             matchesCategory &&
@@ -121,15 +130,11 @@ function Home({ searchLocation = "" }) {
     const sortedListings = [...filteredListings].sort((a, b) => {
 
         if (sortBy === "low-to-high") {
-
-            return a.price - b.price;
-
+            return Number(a.price) - Number(b.price);
         }
 
         if (sortBy === "high-to-low") {
-
-            return b.price - a.price;
-
+            return Number(b.price) - Number(a.price);
         }
 
         return 0;
@@ -144,11 +149,8 @@ function Home({ searchLocation = "" }) {
     const clearFilters = () => {
 
         setSelectedCategory("All");
-
         setMinPrice("");
-
         setMaxPrice("");
-
         setSortBy("default");
 
     };
@@ -188,7 +190,6 @@ function Home({ searchLocation = "" }) {
 
                 </div>
 
-
                 <div className="hero-decoration">
 
                     <div className="hero-circle">
@@ -227,18 +228,15 @@ function Home({ searchLocation = "" }) {
                         </h2>
 
                         <p>
-                            {searchLocation.trim()
+                            {normalizedSearch
                                 ? `Showing stays in "${searchLocation.trim()}"`
                                 : "Find a place that feels like home."}
                         </p>
 
                     </div>
 
-
                     <span className="property-count">
-
                         {sortedListings.length} properties
-
                     </span>
 
                 </div>
@@ -252,18 +250,14 @@ function Home({ searchLocation = "" }) {
 
                         <button
                             key={category}
-
                             className={
                                 selectedCategory === category
                                     ? "category-button active"
                                     : "category-button"
                             }
-
                             onClick={() => setSelectedCategory(category)}
                         >
-
                             {category}
-
                         </button>
 
                     ))}
@@ -288,14 +282,8 @@ function Home({ searchLocation = "" }) {
                             type="number"
                             min="0"
                             placeholder="Min price"
-
                             value={minPrice}
-
-                            onChange={(e) => {
-
-                                setMinPrice(e.target.value);
-
-                            }}
+                            onChange={(e) => setMinPrice(e.target.value)}
                         />
 
                     </div>
@@ -313,14 +301,8 @@ function Home({ searchLocation = "" }) {
                             type="number"
                             min="0"
                             placeholder="Max price"
-
                             value={maxPrice}
-
-                            onChange={(e) => {
-
-                                setMaxPrice(e.target.value);
-
-                            }}
+                            onChange={(e) => setMaxPrice(e.target.value)}
                         />
 
                     </div>
@@ -336,12 +318,7 @@ function Home({ searchLocation = "" }) {
 
                         <select
                             value={sortBy}
-
-                            onChange={(e) => {
-
-                                setSortBy(e.target.value);
-
-                            }}
+                            onChange={(e) => setSortBy(e.target.value)}
                         >
 
                             <option value="default">
@@ -365,12 +342,9 @@ function Home({ searchLocation = "" }) {
 
                     <button
                         className="clear-filter-button"
-
                         onClick={clearFilters}
                     >
-
                         Clear filters
-
                     </button>
 
                 </div>
@@ -420,9 +394,7 @@ function Home({ searchLocation = "" }) {
                                 className="primary-btn"
                                 onClick={clearFilters}
                             >
-
                                 Clear filters
-
                             </button>
 
                         </div>

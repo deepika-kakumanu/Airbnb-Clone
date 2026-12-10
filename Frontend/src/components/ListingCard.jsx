@@ -1,48 +1,45 @@
 
-import { useState } from "react";
 import { Link } from "react-router-dom";
 
 function ListingCard({ listing }) {
-    const [imageError, setImageError] = useState(false);
-
     const imageUrl = listing.images?.[0];
 
     return (
         <article className="listing-card">
-
             <Link
                 to={`/listing/${listing._id}`}
                 className="listing-card-link"
             >
-
                 <div className="listing-image-wrapper">
 
-                    {imageUrl && !imageError ? (
+                    {imageUrl ? (
                         <img
                             src={imageUrl}
                             alt={listing.title}
                             className="listing-card-image"
                             loading="lazy"
-                            onError={() => {
-                                console.error(
-                                    "Property image failed:",
-                                    imageUrl
-                                );
-                                setImageError(true);
+                            onError={(e) => {
+                                e.currentTarget.style.display = "none";
+                                e.currentTarget.nextElementSibling.style.display = "flex";
                             }}
                         />
-                    ) : (
-                        <div className="listing-image-fallback">
-                            <span>Image unavailable</span>
-                        </div>
-                    )}
+                    ) : null}
+
+                    <div
+                        className="listing-image-fallback"
+                        style={{ display: imageUrl ? "none" : "flex" }}
+                    >
+                        Image unavailable
+                    </div>
 
                     <div className="listing-image-overlay"></div>
 
+                    {/* Category - top left */}
                     <span className="listing-category-float">
-                        {listing.category}
+                        {listing.category || "Property"}
                     </span>
 
+                    {/* Location and Price - bottom */}
                     <div className="listing-card-info">
 
                         <div className="listing-location-float">
@@ -56,59 +53,14 @@ function ListingCard({ listing }) {
                         </div>
 
                     </div>
-
                 </div>
 
+                {/* Property details below image */}
                 <div className="listing-card-content">
-
                     <h3>{listing.title}</h3>
-
                     <p>{listing.description}</p>
-
                 </div>
-
-<div className="listing-card">
-    <Link to={`/listing/${listing._id}`} className="listing-card-link">
-
-        <div className="listing-image-wrapper">
-
-            <img
-                src={listing.images?.[0] || "/placeholder.jpg"}
-                alt={listing.title}
-                className="listing-card-image"
-            />
-
-            <div className="listing-image-overlay"></div>
-
-            <span className="listing-category-float">
-                {listing.category}
-            </span>
-
-            <div className="listing-card-info">
-                <div className="listing-location-float">
-                    <span>📍</span>
-                    {listing.location}
-                </div>
-
-                <div className="listing-price-float">
-                    ₹{Number(listing.price).toLocaleString("en-IN")}
-                    <small> / night</small>
-                </div>
-            </div>
-
-        </div>
-
-        <div className="listing-card-content">
-            <h3>{listing.title}</h3>
-            <p>{listing.description}</p>
-        </div>
-
-    </Link>
-</div>
-
-
             </Link>
-
         </article>
     );
 }
