@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://airbnb-clone-backend-b8s4.onrender.com",
+  baseURL: "https://airbnb-clone-backend-b8s4.onrender.com/api",
 });
 
 API.interceptors.request.use((config) => {
