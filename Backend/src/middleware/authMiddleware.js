@@ -1,14 +1,15 @@
 
 const jwt = require("jsonwebtoken");
+const User = require("../models/User");
 
-const protect = (req, res, next) => {
+const authMiddleware = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
 
         if (!authHeader || !authHeader.startsWith("Bearer ")) {
             return res.status(401).json({
                 success: false,
-                message: "Not authorized, token missing"
+                message: "Token required"
             });
         }
 
@@ -19,7 +20,17 @@ const protect = (req, res, next) => {
             process.env.JWT_SECRET
         );
 
-        req.user = decoded;
+        const user = await User.findById(decoded.id)
+            .select("-password");
+
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        req.user = user;
 
         next();
 
@@ -31,4 +42,4 @@ const protect = (req, res, next) => {
     }
 };
 
-module.exports = { protect };
+module.exports = authMiddleware;

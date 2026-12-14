@@ -1,31 +1,64 @@
 
 const express = require("express");
-
 const router = express.Router();
+
+const authMiddleware = require("../middleware/authMiddleware");
+const roleMiddleware = require("../middleware/roleMiddleware");
 
 const {
     createListing,
     getAllListings,
     getListingById,
+    getMyListings,
     updateListing,
     deleteListing
 } = require("../controllers/listingController");
 
-const { protect } = require("../middleware/authMiddleware");
+// ========================================
+// 1. PUBLIC ROUTES
+// ========================================
 
-// CREATE - Login required
-router.post("/", protect, createListing);
-
-// READ ALL - Public
+// Get all listings
 router.get("/", getAllListings);
 
-// READ ONE - Public
+// Get listings belonging to logged-in host
+router.get(
+    "/my-listings",
+    authMiddleware,
+    roleMiddleware("host"),
+    getMyListings
+);
+
+// Get single listing by ID
 router.get("/:id", getListingById);
 
-// UPDATE - Login required
-router.put("/:id", protect, updateListing);
 
-// DELETE - Login required
-router.delete("/:id", protect, deleteListing);
+// ========================================
+// 2. HOST ONLY ROUTES
+// ========================================
+
+// Create listing
+router.post(
+    "/",
+    authMiddleware,
+    roleMiddleware("host"),
+    createListing
+);
+
+// Update listing
+router.put(
+    "/:id",
+    authMiddleware,
+    roleMiddleware("host"),
+    updateListing
+);
+
+// Delete listing
+router.delete(
+    "/:id",
+    authMiddleware,
+    roleMiddleware("host"),
+    deleteListing
+);
 
 module.exports = router;
