@@ -1,274 +1,303 @@
-# Airbnb Clone – Stay Booking Platform
+# StayScape – Airbnb Clone (Full Stack)
 
 **Developer:** Deepika Kakumanu  
-**Project Type:** Full Stack Web Application  
-**Domain:** Web Development  
-**Repository:** [Airbnb-Clone](https://github.com/deepika-kakumanu/Airbnb-Clone)
+**Domain:** Full Stack Development  
+**Repository:** [Airbnb-Clone](https://github.com/deepika-kakumanu/Airbnb-Clone)  
+**Live Website:** [https://stayvelle.onrender.com/](https://stayvelle.onrender.com/)  
+**Backend:** [https://airbnb-clone-backend-b8s4.onrender.com](https://airbnb-clone-backend-b8s4.onrender.com)
 
 ---
 
-## 1. Project Introduction
+## 1. Overview
 
-The Airbnb Clone is a full-stack accommodation booking application developed to provide a convenient platform for discovering and managing rental properties.
+StayScape is an Airbnb-inspired full-stack property discovery and booking platform designed to make finding and reserving accommodations easier.
 
-Users can explore property listings, view detailed information, select their preferred dates, and manage their bookings. The application also provides host-specific functionality, allowing property owners to publish and maintain their listings.
+Guests can browse available properties, search based on location, apply filters, check booking availability, reserve properties, and share reviews after their stays. Hosts can use a dedicated dashboard to create, update, and manage their property listings.
 
-This project brings together a responsive React interface, RESTful backend services, database management, and secure user authentication to demonstrate the development of a complete web application.
+The application combines a responsive React frontend with RESTful backend APIs, MongoDB database integration, and secure authentication to deliver a complete accommodation booking experience.
 
-## 2. Technologies Used
+## 2. Tech Stack
 
 ### Frontend
+
 - React.js
 - Vite
-- JavaScript
-- HTML5
-- CSS3
-- Axios
 - React Router DOM
-- Leaflet and React Leaflet
+- Axios
+- React DatePicker
+- Leaflet
+- React Leaflet
+- CSS3
 
 ### Backend
+
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
 - JSON Web Token (JWT)
 - bcrypt
+- dotenv
 - CORS
 
-### Development Tools
-- Visual Studio Code
-- Git
-- GitHub
-- Postman
-- MongoDB Atlas
+**Note:** Refer to `frontend/package.json` and `backend/package.json` for the exact dependency versions used in the project.
 
-## 3. Application Features
+## 3. Features
 
-### User Management
-- New user registration.
-- Existing user login.
-- Password hashing for secure storage.
+### Module 1 – Backend Development
+
+- MongoDB schemas for Users, Listings, Bookings, and Reviews.
+- RESTful API development using Express.js.
+- Complete property CRUD functionality.
+- User registration and login.
+- Secure password hashing using bcrypt.
 - JWT-based authentication.
-- Protected routes for authenticated users.
+- Role-based access control for Hosts and Guests.
 
-### Property Management
-- Browse available properties.
-- View individual property information.
-- Create property listings.
-- Update existing listings.
-- Remove listings.
-- Host dashboard for managing properties.
+### Module 2 – Frontend: Property Listings & Search
 
-### Booking Management
-- Select check-in and check-out dates.
-- Check property availability.
-- Prevent overlapping reservations.
-- View personal booking history.
-- Calculate booking prices.
+- Integration with backend REST APIs.
+- Responsive property listing interface.
+- Location-based property search.
+- Property category filtering.
+- Minimum and maximum price filters.
+- Property price sorting.
+- Loading indicators, error handling, and empty states.
+- Floating property information displayed over images.
 
-### Maps and Reviews
-- Display property locations using interactive maps.
-- View customer reviews for properties.
-- Submit reviews for eligible completed stays.
-- Display property ratings and feedback.
+### Module 3 – Booking Management
 
-## 4. Project Directory Structure
+- Check-in and check-out date selection.
+- Property availability verification.
+- Booking date validation.
+- Booking creation functionality.
+- Prevention of overlapping reservations.
+- Transaction-based booking operations.
 
-The project is organized into two main applications:
+### Module 4 – Maps, Reviews & Host Dashboard
 
-```text
-Airbnb-Clone/
-│
-├── Backend/
-│   ├── src/
-│   │   ├── controllers/
-│   │   │   ├── bookingController.js
-│   │   │   ├── listingController.js
-│   │   │   ├── reviewController.js
-│   │   │   └── userController.js
-│   │   │
-│   │   ├── middleware/
-│   │   │   ├── authMiddleware.js
-│   │   │   └── roleMiddleware.js
-│   │   │
-│   │   ├── models/
-│   │   │   ├── Booking.js
-│   │   │   ├── db.js
-│   │   │   ├── Listing.js
-│   │   │   ├── Review.js
-│   │   │   └── User.js
-│   │   │
-│   │   ├── routes/
-│   │   │   ├── bookingRoutes.js
-│   │   │   ├── listingRoutes.js
-│   │   │   ├── reviewRoutes.js
-│   │   │   └── userRoutes.js
-│   │   │
-│   │   └── server.js
-│   │
-│   ├── .env
-│   ├── package.json
-│   └── package-lock.json
-│
-├── Frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   │   ├── ListingCard.jsx
-│   │   │   ├── ListingReviews.jsx
-│   │   │   ├── Navbar.jsx
-│   │   │   ├── PropertyMap.jsx
-│   │   │   └── ProtectedRoute.jsx
-│   │   │
-│   │   ├── pages/
-│   │   │   ├── Home.jsx
-│   │   │   ├── HostDashboard.jsx
-│   │   │   ├── ListingDetails.jsx
-│   │   │   ├── Login.jsx
-│   │   │   ├── MyBookings.jsx
-│   │   │   ├── Register.jsx
-│   │   │   └── WriteReview.jsx
-│   │   │
-│   │   ├── services/
-│   │   ├── App.css
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   │
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-│
-└── README.md
-```
+- Interactive property maps using Leaflet and OpenStreetMap.
+- Guest review and feedback functionality.
+- Average property rating calculation.
+- My Bookings page for guests.
+- Dedicated Host Dashboard.
+- Create, edit, and delete property listings.
+- Role-based interfaces for Hosts and Guests.
 
-## 5. Installation and Setup
+### Module 5 – Deployment & Application Improvements
 
-Follow these instructions to run the application locally.
+- Backend deployment using Render.
+- Frontend deployment configuration.
+- Production API connectivity verification.
+- Production CORS configuration verification.
+- Complete end-to-end production testing.
+- Final performance and security review.
+
+### Additional UI Features
+
+- Responsive property cards.
+- Smooth image hover animations.
+- Floating location and price information.
+- Terracotta and Ivory color theme.
+
+## 4. Screenshots
+
+Add the application screenshots to a folder named `screenshots` in the project repository.
+
+### Home Page
+
+### Property Details
+
+### Booking Flow
+
+### Host Dashboard
+
+### Reviews
+
+## 5. Getting Started
+
+Follow the steps below to download and run the project on your local machine.
 
 ### Prerequisites
 
-Make sure the following tools are installed:
+Install the following before starting:
 
 - Node.js
 - npm
-- MongoDB Atlas account or local MongoDB
+- MongoDB Atlas account or local MongoDB installation
 - Git
 
 ### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/deepika-kakumanu/Airbnb-Clone.git
+
 cd Airbnb-Clone
 ```
 
-### Step 2: Configure the Backend
+### Step 2: Backend Setup
+
+Navigate to the backend directory and install the required dependencies.
 
 ```bash
-cd Backend
+cd backend
+
 npm install
 ```
 
-Create a `.env` file inside the Backend directory:
+Create a `.env` file inside the backend directory with the following configuration:
 
 ```env
 PORT=5000
 MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
+JWT_SECRET=your_jwt_secret
 JWT_EXPIRES_IN=7d
 ```
 
-Start the backend server using the available package script:
+Start the backend development server:
 
 ```bash
-npm start
-```
-
-### Step 3: Configure the Frontend
-
-Open another terminal:
-
-```bash
-cd Frontend
-npm install
 npm run dev
 ```
 
-Vite will provide a local development URL, usually:
+### Step 3: Frontend Setup
+
+Open a separate terminal and navigate to the frontend directory.
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+The frontend application will generally be available at:
 
 ```text
 http://localhost:5173
 ```
-## 6. API Overview
 
-The backend exposes REST API endpoints under the `/api` base path.
+The backend server runs at:
 
-| Method | Endpoint | Authentication | Purpose |
+```text
+http://localhost:5000
+```
+
+**API Configuration:**
+
+During local development, configure `frontend/src/services/service.js` to connect to the local backend:
+
+```javascript
+baseURL: "http://localhost:5000/api"
+```
+
+For the deployed application, use the production backend URL:
+
+```javascript
+baseURL: "https://airbnb-clone-backend-b8s4.onrender.com/api"
+```
+
+## 6. Environment Variables
+
+The backend uses environment variables to manage its configuration and sensitive credentials.
+
+| Variable | Description |
+|---|---|
+| PORT | Port number used by the backend server |
+| MONGODB_URI | MongoDB database connection string |
+| JWT_SECRET | Secret key used for JWT authentication |
+| JWT_EXPIRES_IN | Expiration duration of authentication tokens |
+
+**Security:** Never commit `.env` files, database credentials, or secret keys to a public GitHub repository.
+
+## 7. API Reference
+
+All API endpoints are prefixed with `/api`.
+
+| Method | Route | Authentication | Description |
 |---|---|---|---|
 | POST | `/api/users/register` | No | Register a new user |
-| POST | `/api/users/login` | No | Authenticate a user |
-| GET | `/api/listings/` | No | Retrieve all property listings |
-| GET | `/api/listings/my-listings` | Host | Retrieve listings belonging to the logged-in host |
-| GET | `/api/listings/:id` | No | Retrieve property details by ID |
-| POST | `/api/listings/` | Host | Create a new property listing |
+| POST | `/api/users/login` | No | User login |
+| GET | `/api/listings/` | No | Get all listings |
+| GET | `/api/listings/my-listings` | Host | Get listings belonging to logged-in host |
+| GET | `/api/listings/:id` | No | Get listing details by ID |
+| POST | `/api/listings/` | Host | Create a new listing |
 | PUT | `/api/listings/:id` | Host | Update an existing listing |
-| DELETE | `/api/listings/:id` | Host | Delete a property listing |
+| DELETE | `/api/listings/:id` | Host | Delete a listing |
 | GET | `/api/bookings/availability` | No | Check property booking availability |
 | POST | `/api/bookings/` | Guest | Create a booking |
-| GET | `/api/bookings/my-bookings` | Guest | Retrieve bookings of the logged-in guest |
-| GET | `/api/reviews/listing/:listingId` | No | Retrieve reviews for a property |
-| POST | `/api/reviews/` | Guest | Submit a property review |
+| GET | `/api/bookings/my-bookings` | Guest | Get bookings of logged-in guest |
+| GET | `/api/reviews/listing/:listingId` | No | Get reviews for a listing |
+| POST | `/api/reviews/` | Guest | Submit a review |
 
-**Note:** Protected endpoints require a valid authentication token. Access also depends on the user's role and the relevant authorization rules.
+**Authentication:** All protected endpoints require a valid JWT access token in the request header.
 
-## 7. Security and Validation
+```text
+Authorization: Bearer <JWT>
+```
 
-The application includes several backend security mechanisms:
-
-- Passwords are hashed before being stored.
-- JWT tokens are used to authenticate users.
-- Authentication middleware protects restricted routes.
-- Role-based middleware controls host-specific operations.
-- Listing ownership is checked before authorized modifications.
-- Booking availability is validated to prevent overlapping reservations.
-- Environment variables are used for sensitive configuration.
+Access to protected resources is determined by authentication status, user role, and applicable authorization checks.
 
 ## 8. Testing
 
-The application can be tested through the following workflows:
+The following application workflows were manually tested during development:
 
 - User registration and login.
-- Property listing retrieval and creation.
-- Listing update and deletion.
-- Authentication and authorization checks.
-- Booking date and availability validation.
-- Viewing personal bookings.
-- Property map display.
-- Review submission and retrieval.
+- Host and Guest role-based authorization.
+- Creating, updating, and deleting property listings.
+- Searching properties by location.
+- Applying category and price filters.
+- Checking booking availability.
+- Validating check-in and check-out dates.
+- Creating property bookings.
+- Preventing overlapping bookings.
+- Displaying property locations on interactive maps.
+- Submitting and displaying property reviews.
 
-API endpoints can be tested using Postman, while the frontend workflows can be checked through the browser.
+Postman can be used to test backend API endpoints, while frontend functionality can be verified directly through the browser.
 
-## 9. Current Scope and Future Improvements
+Automated testing scripts have not yet been configured.
 
-The project focuses on property discovery, host listing management, booking operations, maps, and reviews.
+## 9. Known Limitations
 
-Potential future improvements include:
+- Production frontend-to-backend API connectivity requires final verification.
+- Production CORS settings need to be checked.
+- Chrome Safe Browsing previously displayed a warning for an earlier deployment domain.
+- Some externally hosted property images may become unavailable over time.
+- Sample property coordinates may not represent exact property locations.
+- The frontend API URL is currently configured directly in the service file and could be moved to environment-based configuration.
 
-- Advanced property search and filtering.
-- Improved mobile responsiveness.
-- Email notifications for booking updates.
-- Better image upload and storage management.
-- Additional automated backend and frontend tests.
-- Production deployment and performance optimization.
+## 10. Deployment
 
-## 10. Project Information
+### Backend – Render
 
-**Project Name:** Airbnb Clone – Stay Booking Platform  
-**Developer:** Deepika Kakumanu  
-**GitHub:** [deepika-kakumanu](https://github.com/deepika-kakumanu)
+The backend application is deployed using Render with the following configuration:
+
+- **Root Directory:** `backend`
+- **Build Command:** `npm install`
+- **Start Command:** `node server.js`
+
+**Backend URL:**
+
+https://airbnb-clone-backend-b8s4.onrender.com
+
+### Frontend – Render Static Site
+
+The frontend is deployed as a Render Static Site.
+
+- **Root Directory:** `frontend`
+- **Build Command:** `npm install && npm run build`
+- **Publish Directory:** `dist`
+
+**Live Website:**
+
+https://stayvelle.onrender.com/
+
+Production deployment should be considered fully verified after checking API connectivity, CORS configuration, authentication, booking functionality, and review operations.
 
 ---
 
-*Developed as a Full Stack Web Development project.*
+**Developed by:** Deepika Kakumanu  
+**Project:** StayScape – Airbnb Clone  
+**Domain:** Full Stack Web Development
